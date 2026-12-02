@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="三套原创 JLPT N5 全长模拟试卷，含文字词汇、文法阅读和听力。"><title>JLPT N5 模拟考场</title><style>*{box-sizing:border-box} :root{font-family:system-ui,-apple-system,"Hiragino Sans",sans-serif;color:#142d26;background:#f2f5ef;line-height:1.6;--green:#135d46;--line:#ccd9cf} body{margin:0} .wrap{width:min(100% - 32px,960px);margin:auto} header{background:#103b30;color:white} .brand{display:flex;justify-content:space-between;align-items:center;min-height:64px;gap:12px} .brand span{margin-left:10px;border:1px solid #a1c4b4;border-radius:6px;padding:1px 7px} main{min-height:75vh;padding:35px 0} .hero{background:#144f3c;color:white;border-radius:22px;padding:clamp(24px,6vw,62px);margin-bottom:24px} h1,h2,h3,p{margin:0 0 .65em} h1{font-size:clamp(2rem,7vw,3.7rem);line-height:1.12} h2{font-size:1.5rem} .hero p{color:#e1f2e8;margin-bottom:0} .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px} .card,.panel{border:1px solid var(--line);background:white;border-radius:16px;padding:20px} .panel{margin-bottom:16px} .summary,.muted,#audio-status{color:#3c6054} .voice{margin-top:20px} button{font:inherit;font-weight:650;cursor:pointer;border:1px solid var(--green);border-radius:9px;background:var(--green);color:white;padding:9px 15px;min-height:44px} button.quiet{color:#173d32;background:#fff;border-color:var(--line)} button:disabled{opacity:.55;cursor:default} button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ad6c13;outline-offset:3px} .bar{position:sticky;z-index:1;top:0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;background:#e1eee5;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:20px} .timer{font-variant-numeric:tabular-nums;font-weight:750} fieldset{min-width:0;margin:0;padding:0;border:0} legend{font-weight:700;margin:0 0 10px;padding:0;font-size:1.08rem} label{display:flex;align-items:center;gap:12px;padding:10px 11px;margin:7px 0;border:1px solid var(--line);border-radius:9px;cursor:pointer;min-height:44px} label:has(input:checked){border-color:#1b7455;background:#e6f3ea} input{accent-color:var(--green);margin:0} .part{margin:25px 0 10px} .passage{white-space:pre-wrap;background:#f4f8f3;border-left:4px solid #81ad95;padding:14px;margin:0 0 16px} .scene{font-size:2rem;background:#f4f8f3;letter-spacing:.05em;padding:10px 14px;border-radius:8px;margin:0 0 10px} .play{margin-bottom:10px} .actions{display:flex;flex-wrap:wrap;gap:10px} details{margin-top:12px} summary{cursor:pointer;font-weight:700} .answer{color:#146044;font-weight:700} .incorrect{color:#a03e29} footer{padding:0 0 25px} a{color:#135d46} @media(max-width:600px){.cards{grid-template-columns:1fr}main{padding-top:20px}.panel,.card{padding:15px}.bar{border-radius:0}.hero{border-radius:16px}}
+</style></head>
+<body><header><div class="wrap brand"><strong>日本語能力試験 <span>N5</span></strong><button id="home" class="quiet" hidden>返回试卷列表</button></div></header><main class="wrap" id="app"></main><footer class="wrap"><a href="https://www.jlpt.jp/guideline/testsections.html" target="_blank" rel="noopener">JLPT 官方题型与考试时间</a></footer><script>const written = [
+`毎朝、【牛乳】を 飲みます。|ぎゅうにゅう|ぎゅにゅう|ぎゅうにゅ|きゅうにゅう
+【午後】は うちに います。|ごご|ごこ|ごぜん|こうご
+【切手】を 三まい 買いました。|きって|きて|きっぷ|きつて
+川の【近く】に すんで います。|ちかく|ちがく|きんく|とおく
+【来月】、京都へ 行きます。|らいげつ|らいがつ|こんげつ|せんげつ
+あしたは【休み】です。|やすみ|すみ|やすめ|いそみ
+ここに 名前を【書いて】ください。|かいて|きいて|はいて|あいて
+駅の 【ひがし】に 公園が あります。|東|西|南|北
+この 【かさ】は だれのですか。|傘|笠|靴|服
+友だちに 【でんわ】を しました。|電話|電車|電気|電池
+【しろい】 シャツを 買いました。|白い|黒い|赤い|青い
+みぎの 足が 【いたい】です。|痛い|重い|細い|広い
+部屋が くらいです。電気を（　）ください。|つけて|けして|しめて|ならべて
+すしを（　）で 食べます。|はし|かぎ|かさ|くつ
+この かばんは（　）ので、一人で 持てません。|おもい|かるい|うすい|あかるい
+一週間に（　）プールに 行きます。月曜と 木曜です。|二回|二台|二本|二枚
+雨ですから、かさを（　）行きます。|持って|かぶって|はいて|しめて
+春に なって、庭に 花が（　）。|さきました|とびました|およぎました|ふりました
+【おととい】、田中さんに 会いました。|きのうの まえの 日に 会いました。|きのう 会いました。|今日の 朝 会いました。|先週の 日曜日に 会いました。
+この 道は【せまい】です。|この 道は 広くないです。|この 道は 長くないです。|この 道は くらくないです。|この 道は にぎやかです。
+父は【るす】です。|父は 今 うちに いません。|父は 今 ねて います。|父は うちに います。|父は 今 食事を して います。
+家から 駅まで バス（　）行きます。|で|に|を|が
+テーブルの 上（　）日本語の 本が あります。|に|で|を|と
+わたしは 田中さん（　）いっしょに ばんごはんを 食べました。|と|が|へ|まで
+きのうは あまり（　）。|寒く なかったです|寒くて でした|寒い でした|寒かった ありません
+ここで 写真を（　）も いいですか。|とって|とる|とり|とらない
+ごはんを 食べる（　）、手を 洗います。|まえに|までに|から|ながら
+この ケーキは（　）作りましたか。|だれが|どこを|いつが|なにに
+コーヒーは 好きですが、お茶の（　）が 好きです。|ほう|まえ|うえ|となり
+きょうは 日曜日です（　）、学校は 休みです。|から|まで|しか|だけ
+あの 店で ＿＿ ＿＿ ★ ＿＿ 入れました。|を|母への|プレゼント|箱に|母への → プレゼント → を → 箱に
+これは ＿＿ ＿＿ ★ ＿＿ です。|買った|きのう|駅で|本|きのう → 駅で → 買った → 本
+わたしは あした 町へ ＿＿ ＿＿ ★ ＿＿。|に|映画を|見|行きます|映画を → 見 → に → 行きます
+日曜日に 家で ＿＿ ＿＿ ★ ＿＿。|作って|昼ごはん|を|います|昼ごはん → を → 作って → います
+［1］に 入る ことばは 何ですか。|へ|を|で|が
+［2］に 入る ことばは 何ですか。|から|より|だけ|まで
+［3］に 入る ことばは 何ですか。|買いました|買いません|買って ください|買いましょう
+［4］に 入る ことばは 何ですか。|また 行きたいです|もう 行きません|まだ 行きませんでした|まだ 行って いません
+田村さんは どうしますか。|六時半に 店に 行きます。|六時に 駅に 行きます。|六時半に 駅に 行きます。|七時に 店に 行きます。
+先に 何を しますか。|二階へ 行きます。|ここで お金を はらいます。|外で まちます。|一階で 本を もらいます。
+山田さんは どうして バスで 行きましたか。|雨が ふって いたからです。|バスが 好きだからです。|駅が とおいからです。|自転車が こわれたからです。
+図書館の あとで 何を しましたか。|パンを 買いました。|コーヒーを 飲みました。|家で 本を 読みました。|バスで 駅へ 行きました。
+土曜日の 午前に、子どもと いっしょに 初めて プールへ 行きます。何時に 行けば いいですか。|十時|九時|一時|三時`,
+`【今朝】、パンを 食べました。|けさ|こんあさ|いまあさ|きさ
+駅の【入口】で 会いましょう。|いりぐち|いれくち|でぐち|はいぐち
+店の【外】に 人が います。|そと|ほか|うち|した
+ノートを【半分】に 切ります。|はんぶん|はんぷん|はんふん|はぶん
+今、雨が【降って】います。|ふって|のって|まって|すって
+この 問題は【少し】むずかしいです。|すこし|すくし|しょうし|ちいし
+左に【曲がって】ください。|まがって|まわって|のぼって|さがって
+駅で 【きっぷ】を 買いました。|切符|切手|切紙|手紙
+ここに 【なまえ】を 書きます。|名前|名雨|名足|名先
+犬が いすの 【した】に います。|下|上|中|外
+次の 角を 【ひだり】に 曲がります。|左|右|石|中
+このりんごを 【みっつ】ください。|三つ|二つ|四つ|六つ
+雨で 服が（　）。|ぬれました|あきました|やみました|つきました
+かいだんを（　）と、二階に 店が あります。|のぼる|おりる|わたる|とまる
+駅で 友だちを 三十分（　）ました。|待ち|立ち|休み|起き
+もう 夜の 十二時です。（　）から、もう ねます。|ねむい|あまい|からい|ひくい
+シャツを 洗いました。庭に（　）。|ほします|たたみます|ぬぎます|きります
+テストの とき、じしょを（　）いけません。|つかっては|ならっては|うたっては|あるいては
+【ゆうべ】は 早く ねました。|きのうの 夜は 早く ねました。|今日の 朝は 早く 起きました。|今日の 夜は 早く ねます。|おとといの 夜は 早く ねました。
+兄は【じょうずに】ギターを ひきます。|兄は ギターを ひくのが うまいです。|兄は ギターを ひきません。|兄は ギターを 早く 買います。|兄は ギターを 買いたいです。
+この 部屋は【しずか】です。|この 部屋は うるさくないです。|この 部屋は あたらしくないです。|この 部屋は あつくないです。|この 部屋は あかるくないです。
+小さい 犬が 庭（　）遊んで います。|で|を|が|までに
+兄は 毎日 七時（　）うちを 出ます。|に|を|で|が
+この 中（　）どれが いちばん 安いですか。|で|を|へ|と
+もう 宿題を しましたか。いいえ、（　）。|まだです|もうです|よくです|またです
+この へやは 広く（　）明るいです。|て|に|の|を
+ここに 車を（　）ください。入口ですから。|とめないで|とめない|とめなく|とめては
+あの 人は（　）か。山本さんです。|だれです|どこのです|どれです|いつです
+きのう 駅で 友だち（　）会いました。|に|で|を|が
+いま 雨が ふって います。かさを（　）ほうが いいです。|持った|持って|持ち|持つて
+わたしは ＿＿ ＿＿ ★ ＿＿ 好きです。|読む|本|を|のが|本 → を → 読む → のが
+ここから 学校 ＿＿ ＿＿ ★ ＿＿ かかります。|で|まで|バス|十五分|まで → バス → で → 十五分
+けさ ＿＿ ＿＿ ★ ＿＿ そうじを しました。|食べる|朝ごはん|を|前に|朝ごはん → を → 食べる → 前に
+姉は ＿＿ ＿＿ ★ ＿＿ います。|英語を|学校|で|おしえて|学校 → で → 英語を → おしえて
+［1］に 入る ことばは 何ですか。|と|を|が|で
+［2］に 入る ことばは 何ですか。|歩いて|歩く|歩いた|歩きます
+［3］に 入る ことばは 何ですか。|でも|では|たとえば|それから
+［4］に 入る ことばは 何ですか。|楽しかったです|楽しいでした|楽しくないです|楽しくてです
+佐藤さんは 何を 持って 行きますか。|飲み物|おにぎり|おさら|おかし
+本を いつまでに かえしますか。|来週の 火曜日|今週の 火曜日|来週の 木曜日|今週の 木曜日
+どうして 早く 帰りましたか。|妹を むかえに 行くからです。|おべんとうを 作るからです。|雨が ふったからです。|友だちが 帰ったからです。
+次の ピクニックには 何を 持って 行きたいですか。|カメラ|水|赤い かばん|妹の 本
+平日の 夕方、学生が いちばん 安く 見られる 回は どれですか。|水曜日の 六時|火曜日の 六時|水曜日の 二時|土曜日の 六時`,
+`日曜日に【魚】を 食べました。|さかな|さがな|せかな|さかみ
+来週、【旅行】します。|りょこう|りょうこう|りょこ|りゅこう
+【今年】、日本へ 来ました。|ことし|こんとし|ことせ|きょねん
+近くの【病院】へ 行きます。|びょういん|びょいん|びよういん|びょうえん
+ここで 少し【待って】ください。|まって|とって|もって|たって
+この【道】を まっすぐ 行きます。|みち|みせ|どうろ|みぢ
+山の【上】に 雪が あります。|うえ|した|まえ|なか
+【まいにち】、六時に 起きます。|毎日|毎月|毎週|毎年
+【あたらしい】 くつを 買いました。|新しい|古い|安い|高い
+【としょかん】で 本を 読みます。|図書館|図書室|映画館|美術館
+赤い 【くるま】が とまって います。|車|駅|電車|門
+【きた】の ほうに 山が あります。|北|南|東|西
+外は さむいです。コートを（　）出かけます。|着て|はいて|かけて|ぬいで
+山の（　）に 小さい 家が 見えます。山を おりて 行きましょう。|下|上|中|となり
+店は 六時に（　）から、五時半に 買い物に 行きます。|しまります|すわります|ならいます|あつまります
+みんなで 歌を（　）。|うたいました|かきました|はきました|うりました
+水を 一（　）ください。|ぱい|まい|さつ|だい
+きのう 買った パンは かたく なりました。（　）パンを 買います。|やわらかい|くらい|ふるい|ほそい
+【けさ】は コーヒーを 飲みませんでした。|今日の 朝は 飲みませんでした。|きのうの 朝は 飲みませんでした。|今日の 夜は 飲みません。|きのうの 夜は 飲みませんでした。
+この 店は【やすみ】です。|この 店は あいて いません。|この 店は とても 安いです。|この 店は 今 あきました。|この 店は 人が 多いです。
+この バスは【まんいん】です。|人が いっぱいで、もう 乗れません。|人が いないので、すぐ 乗れます。|この バスは すぐ 来ます。|この バスは 駅で とまりません。
+つくえの 上に 本（　）ノートなどが あります。|や|を|へ|が
+まいあさ 公園（　）さんぽします。|を|に|が|までに
+そこ（　）座って ください。|に|を|が|の
+この かばんは いくら（　）か。|です|ます|するです|でしたます
+この かばんは あの かばん（　）軽いです。|より|まで|しか|ごろ
+わたしは ひらがなを（　）ことが できます。|書く|書いて|書き|書いたら
+弟は 今 テレビを（　）います。|見て|見る|見た|見ます
+もう 九時です。（　）出かけましょう。|そろそろ|あまり|ぜんぜん|たくさんの
+昨日は 映画を（　）から、ごはんを 食べました。|見て|見る|見ます|見に
+きのう 駅で ＿＿ ＿＿ ★ ＿＿ ました。|に|古い|友だち|会い|古い → 友だち → に → 会い
+父は ＿＿ ＿＿ ★ ＿＿ あります。|行った|外国|へ|ことが|外国 → へ → 行った → ことが
+この 部屋は ＿＿ ＿＿ ★ ＿＿ ください。|中に|あぶない|から|入らないで|あぶない → から → 中に → 入らないで
+あした、駅で ＿＿ ＿＿ ★ ＿＿ です。|買う|切符|を|つもり|切符 → を → 買う → つもり
+［1］に 入る ことばは 何ですか。|で|に|を|が
+［2］に 入る ことばは 何ですか。|ときどき|まだ 一度も|ぜんぜん|あまり
+［3］に 入る ことばは 何ですか。|そして|いいえ|どこで|それほど
+［4］に 入る ことばは 何ですか。|作りたいです|作りませんでした|作らないで ください|作っては いけません
+キムさんは 何を したら いいですか。|先生に メールを 送ります。|今日 教室へ 行きます。|来週 事務室へ 行きます。|友だちに 電話します。
+買う ことが できる ものは どれですか。|パンと 牛乳|パンと ケーキ|ケーキと コーヒー|牛乳と コーヒー
+どうして 駅まで 歩きましたか。|朝の バスが 少ないからです。|かばんが 軽いからです。|駅で 友だちを 待つからです。|電車が おくれたからです。
+おばあさんに 何を あげましたか。|青い スカーフ|カメラ|花|駅で 買った おかし
+日曜日に 五時に 着きます。どの 教室に 入れますか。|子どもの 絵|大人の 絵|子どもの 歌|大人の 歌`
+];
+const passages = [
+[`先週の 土曜日、友だちの リンさんと 海［1］行きました。うちから 海まで 遠いです［2］、電車に 乗りました。海の 近くの 店で、お昼の おべんとうを［3］。海を 見ながら 二人で 食べました。とても 楽しかったです。来月も リンさんと［4］。`,`田村さんへ\n今日の ばんごはんですが、駅の 前で 六時に 会う と 言いましたね。雨が 強いですから、駅には 行かないで ください。さくら食堂の 中で 六時半に 会いましょう。わたしは 先に 行って います。　林`,`きょうは 子どもの 本を 一人に 一さつ あげます。お金は いりません。ほしい 人は、まず 二階へ 行って 名前を 書いて ください。それから、一階の 入口の 近くで 本を もらって ください。本は 午後 三時までです。`,`山田さんは 土曜日の 朝、駅の 近くの 図書館へ 行きました。ふだんは 自転車で 行きますが、その日は 朝から 雨が ふって いたので、バスに 乗りました。バスを おりて、五分 歩きました。図書館で 日本の 料理の 本を 二さつ 借りました。となりに 小さい パン屋が あります。いつもは 家で 昼ごはんを 作りますが、その日は そこで パンを 買いました。店で コーヒーも 飲みたかったですが、人が 多かったので、すぐに 帰りました。家に ついた とき、もう 雨は やんで いました。`,`みどりプール　土曜日の お知らせ\n九時から 十時まで　泳ぐのが じょうずな 人の 時間です。子どもは 入れません。\n十時から 十二時まで　家族の 時間です。初めての 人も だいじょうぶです。小学生は 大人と 来て ください。\n十二時から 一時まで　休みです。\n一時から 三時まで　中学生の クラスです。\n三時から 五時まで　だれでも 入れます。切符は 入口で 買って ください。子どもは 二百円、大人は 四百円です。水は 持って 来ても いいですが、食べ物は 持って 来ないで ください。`],
+[`きのう はじめて 兄［1］新しい 公園に 行きました。家の 近くですから、駅から［2］行きました。池で ボートに 乗りたかったです。［3］、風が 強かったので 乗れませんでした。池の まわりを さんぽして、木の 下で おべんとうを 食べました。ボートには 乗れませんでしたが、とても［4］。`,`佐藤さん、あした 公園で 昼ごはんを 食べましょう。おにぎりと おかしは わたしが 買います。おさらは 山口さんが 持って 来ます。佐藤さんは みんなの 飲み物を おねがいします。雨の ときは わたしの 家に 来て ください。`,`図書室の 本は ふつう 火曜日に かえしますが、今週は 木曜日まで 開きません。今週の 火曜日に かえす 人は、来週の 火曜日までに かえして ください。休みの 日に 本を かえす 箱は、入口の 左に あります。`,`先月、わたしは 友だちと 川の 近くへ ピクニックに 行きました。朝、家で おべんとうを 作りました。友だちは 水を 持って 来ました。川の そばで 昼ごはんを 食べて から、赤い 花が たくさん ある 道を 歩きました。写真を とりたかったですが、カメラを 家に わすれました。来月 また 行く ときは、カメラを 持って 行きたいです。友だちは 夕方まで いましたが、わたしは 妹を 駅まで むかえに 行かなければ なりませんでした。それで、午後 二時に 一人で 帰りました。`,`駅前の 映画館　今週の お知らせ\n火曜日　午後二時・午後六時。どちらも 千円です。\n水曜日　午後二時は 千円です。午後六時は 学生だけ 六百円です。大人は 千円です。\n木曜日　お休みです。\n土曜日　午後二時・午後六時。どちらも 八百円です。\n学生は 入口で 学校の カードを 見せて ください。切符は 映画が はじまる 三十分前から 買うことが できます。映画が はじまってからは 入れません。映画館の 中で 飲み物を 買うことが できます。外の 食べ物は 持って 入れません。`],
+[`わたしは 毎週 木曜日に 友だちの 家［1］料理を ならいます。友だちは 日本の 料理を よく 作ります。わたしも 家で［2］作りますが、一人では むずかしいです。きのうは いっしょに みそしるを 作りました。［3］、野菜の てんぷらも 作りました。おいしかったので、今度は 家族にも［4］。`,`キムさんへ\nきょうの 日本語の クラスは ありません。教室にも 事務室にも 来なくて いいです。来週 クラスに 来る ことが できるか、今日の 夜までに 先生に メールを 送って ください。電話は しなくても いいです。　鈴木`,`この 店では 朝 九時から パンと 牛乳を 売ります。コーヒーは 午前 十一時からです。ケーキは 午後 一時から 売ります。今は 十時です。買った パンは 店の 中でも 食べられます。休みの日は 月曜日です。`,`日曜日に、わたしは 電車で おばあさんの 家に 行きました。いつもは 家から 駅まで バスで 行きますが、日曜日の 朝は バスが 少ないです。そこで 駅まで 二十分 歩きました。電車に 乗る まえに、駅の 小さい 店で おかしを 買って、自分で 食べました。おばあさんの 家では、先週 デパートで 買った 青い スカーフを あげました。おばあさんは 青が 好きです。とても よろこんで くれました。それから 庭で 二人の 写真を とりました。夕方、駅まで おばあさんが いっしょに 来て くれました。`,`さくら文化センター　日曜日の クラス\n子どもの 絵　午後五時半から 六時半まで。小学生だけです。えんぴつを 持って 来て ください。\n大人の 絵　午後四時に はじまります。午後四時 十分の あとは 入れません。\n子どもの 歌　午後三時から 四時まで。\n大人の 歌　午後四時から 五時まで。大学生も 入れます。\nクラスに 来る 人は、はじまる 十分 まえまでに 一階の 入口へ 来て ください。子どもと 来た 大人は、クラスの あいだ 一階で 待つ ことが できます。\n※この 問題では 小学生が クラスを さがして います。`]
+];
+
+const listening = [
+`女の人は まず 何を しますか。~この りんごを 洗って くれますか。~はい。お皿も 出しますか。~お皿は わたしが 出します。~女の人は まず 何を しますか。|りんごを 洗う|お皿を 出す|りんごを 買う|水を 飲む
+男の人は どこで 待ちますか。~駅の 前で 待って いて ください。~雨ですね。駅の 中でも いいですか。~はい。駅の 中の 本屋の 前で おねがいします。~男の人は どこで 待ちますか。|駅の 中の 本屋の 前|駅の 外|駅の 中の 改札|駅の 外の 本屋
+女の人は 店で 何を 買いますか。~牛乳と 卵を 買って きて くれる？~卵は まだ あるよ。パンは ないけど。~じゃ、パンと 牛乳を たのむよ。~女の人は 店で 何を 買いますか。|パンと 牛乳|卵と 牛乳|パンと 卵|パンだけ
+男の学生は 今日 何を しますか。~作文は 明日 出すんですか。~いいえ、金曜日です。今日は 本の 二十ページを 読んで ください。~男の学生は 今日 何を しますか。|本を 読む|作文を 出す|本を 買う|作文を 読む
+女の人は 次に 何を しますか。~この はがきを 出したいです。切手は ここで 買えますか。~はい。買ったら、あの 赤い 箱に 入れて ください。~女の人は 次に 何を しますか。|切手を 買う|赤い 箱を 買う|はがきを 買う|手紙を 書く
+男の人は 先に 何を しますか。~机を あちらへ 動かしましょうか。~ええ。でも 机の 上に 本が あります。先に 本を 箱に 入れて ください。~男の人は 先に 何を しますか。|本を 箱に 入れる|机を 動かす|箱を 机に 置く|本を 読む
+女の人は 何で 行きますか。~駅まで 歩きますか。~荷物が 多いですね。バスで 行きましょう。~でも 次は 三十分 後ですよ。タクシーに しましょう。~そうですね。~女の人は 何で 行きますか。|タクシー|バス|電車|歩いて
+二人は 何時に 会いますか。~あした 十時は どうですか。~十時は 病院に 行きます。十一時半は どうですか。~十一時半は ちょっと。十二時なら いいですよ。~じゃ、そうしましょう。~二人は 何時に 会いますか。|十二時|十時|十一時半|十一時
+男の人は どうして 映画に 行きませんか。~日曜日、映画に 行きませんか。~行きたいですが、日曜日は 仕事です。土曜日は 家族と 食事です。~男の人は どうして 映画に 行きませんか。|仕事が あるから|家族と 食事を するから|映画が きらいだから|お金が ないから
+女の人の かさは どれですか。~青い かさは 田中さんのですか。~いいえ、わたしのは 白い かさです。赤い かさは 姉のです。~女の人の かさは どれですか。|白い かさ|青い かさ|赤い かさ|黒い かさ
+男の人は いくら はらいますか。~この ノートは いくらですか。~一さつ 百円です。二さつなら 百八十円です。~じゃ、二さつ ください。~男の人は いくら はらいますか。|百八十円|百円|二百円|八十円
+女の人は きのう どこへ 行きましたか。~きのう 図書館へ 行きましたか。~行きませんでした。公園へ 行きました。図書館は 明日 行きます。~女の人は きのう どこへ 行きましたか。|公園|図書館|駅|学校
+テストは 何曜日ですか。~宿題は 火曜日に 出して ください。テストは 木曜日の よていでしたが、水曜日に します。~テストは 何曜日ですか。|水曜日|月曜日|火曜日|木曜日
+店で。女の人は 店の 人に 何と 言いますか。|これを ください。|ごちそうさまでした。|ただいま。|🙋 ｜ 🍎 🏪
+家を 出る とき、男の人は 何と 言いますか。|いってきます。|おかえりなさい。|ただいま。|🧍 🎒　🚪
+教室で。学生は ペンが ありません。友だちに 何と 言いますか。|ペンを 貸して くれませんか。|ペンを 返しましょうか。|ペンを あげます。|🙋 ｜ ✏️ 🧑
+電車で。女の人は ここに 座りたいです。となりの 人に 何と 言いますか。|ここ、あいて いますか。|ここで おりますか。|どちらから 来ましたか。|🚃　🧍 ｜ 💺
+男の人は 道が わかりません。何と 言いますか。|駅は どこですか。|駅で 何を 買いましたか。|駅で 会いましょう。|🧍 🗺️　🚉
+お母さん、ただいま。|おかえりなさい。|いってらっしゃい。|いらっしゃいませ。
+この へや、さむいですね。まどを しめましょうか。|はい、おねがいします。|はい、まどを あけました。|いいえ、まどは 大きいです。
+きのうの テストは どうでしたか。|ちょっと むずかしかったです。|三時に 行きます。|明日です。
+その かばんは だれのですか。|わたしのです。|駅で 買いました。|二つです。
+すみません、少し おくれます。|わかりました。待って います。|いいえ、早く ねました。|じゃ、お先に どうぞ。
+いっしょに 昼ごはんを 食べませんか。|いいですね。食べましょう。|はい、食べません。|ええ、まだ 朝です。`,
+`男の人は まず 何を しますか。~お茶を 入れましょうか。~ありがとう。でも 先に この 箱を 二階に 持って 行って。~はい。お茶は その あとですね。~男の人は まず 何を しますか。|箱を 二階に 持って 行く|お茶を 入れる|二階から 箱を 持って 来る|お茶を 飲む
+女の人は だれに 電話しますか。~山口さんに 電話しましょうか。~山口さんには もう 電話しました。すみませんが、店長に 電話して ください。~女の人は だれに 電話しますか。|店長|山口さん|母|先生
+女の学生は 何を 持って 来ますか。~明日の 授業は 外で します。鉛筆と 紙を 持って 来て ください。~教科書も いりますか。~いいえ、教科書は いりません。~女の学生は 何を 持って 来ますか。|鉛筆と 紙|鉛筆と 教科書|紙と 教科書|教科書だけ
+男の人は どこに 座りますか。~まどの そばの 席は いいですか。~あそこは お客さんが 来ます。入口の となりなら あいて います。~じゃ、そこに します。~男の人は どこに 座りますか。|入口の となり|まどの そば|入口の 外|まどから 二つ目
+女の人は 次に 何を しますか。~ケーキは もう 作りましたか。~はい。でも 飲み物は まだです。~飲み物は わたしが 買います。みんなに 時間を メールで 知らせて ください。~女の人は 次に 何を しますか。|メールを 送る|ケーキを 作る|飲み物を 買う|時間を 変える
+男の人は 何を 注文しますか。~ラーメンと カレー、どちらに しますか。~カレーは 辛いですか。~はい、少し。~じゃ、ラーメンに します。水も ください。~男の人は 何を 注文しますか。|ラーメンと 水|カレーと 水|ラーメンだけ|カレーだけ
+男の学生は 出る 前に 何を しますか。~先生、もう 帰っても いいですか。~はい。電気は そのままで いいです。後ろの まどだけ しめて ください。~男の学生は 出る 前に 何を しますか。|後ろの まどを しめる|前の まどを しめる|電気を けす|ドアを あける
+二人は 日曜日に どこへ 行きますか。~日曜日は 山へ 行きますか。~雨ですから、山は やめましょう。美術館は どうですか。~いいですね。その あとで 駅で 食べましょう。~二人は 日曜日に どこへ 行きますか。|美術館に 行って、駅で 食べる|山に 行って、駅で 食べる|駅で 食べて、山に 行く|駅で 食べて、美術館に 行く
+女の人は どの シャツを 買いましたか。~白い シャツを 買ったんですか。~白は 小さかったので、同じ ねだんの 黒い シャツに しました。青いのは 高かったです。~女の人は どの シャツを 買いましたか。|黒い シャツ|白い シャツ|青い シャツ|赤い シャツ
+男の人は 何時に うちを 出ましたか。~きのうは 八時に 駅に つきました。いつもは 七時に 家を 出ますが、きのうは 七時半に 出ました。~男の人は 何時に うちを 出ましたか。|七時半|七時|八時|八時半
+女の人は 何人で 住んで いますか。~ご家族は 何人ですか。~四人です。父と 母と 姉と わたしです。でも 今は 姉と 二人で 住んで います。~女の人は 何人で 住んで いますか。|二人|一人|三人|四人
+男の人は どうして 早く 帰りますか。~今日、夕食を いっしょに 食べませんか。~すみません。母が 家に 来るので、今日は 早く 帰ります。明日なら だいじょうぶです。~男の人は どうして 早く 帰りますか。|母が 来るから|仕事が あるから|病院へ 行くから|明日 早いから
+写真は どこに ありますか。~写真は 机の 上ですか。~さっきは 机に ありましたが、いまは 机の 下の 箱の 中です。~写真は どこに ありますか。|机の 下の 箱の 中|机の 上|机の まえ|箱の 上
+先生に 朝 会いました。学生は 何と 言いますか。|おはようございます。|おやすみなさい。|いただきます。|🌅　🧑‍🎓 ｜ 🧑‍🏫
+レストランで 食べる 前に、何と 言いますか。|いただきます。|ごちそうさまでした。|いってきます。|🧑　🍚 🥢
+雨が ふって います。女の人は 友だちに かさを 貸します。何と 言いますか。|この かさ、使って ください。|かさを 貸して ください。|かさは どこに ありますか。|🌧️　🙋 ☂️ ｜ 🧑
+はじめて 会った 人に 名前を 言います。何と 言いますか。|はじめまして、森です。|おかえりなさい、森です。|おやすみなさい、森です。|🤝　🧑 ｜ 🧑
+ここで 写真を とりたいです。店の 人に 何と 言いますか。|写真を とっても いいですか。|写真を とりましたか。|写真を とらないで ください。|🧑 📷 ｜ 🏪
+今、何時ですか。|三時です。|三つです。|三日です。
+この りょうりは どうですか。|おいしいです。|台所です。|いいえ、作りません。
+今日は もう 帰っても いいですか。|はい、いいですよ。|ええ、帰りました。|はい、きのうです。
+この 近くに コンビニが ありますか。|ええ、あの 角に あります。|はい、五時に 来ます。|いいえ、知って います。
+すみません、きこえませんでした。|もう 一度 言いますね。|まだ 見て いません。|いいえ、そこです。
+お父さんは おいくつですか。|五十歳です。|五人です。|五時です。`,
+`女の人は まず 何を しますか。~すみません、お水を ください。~はい、お水ですね。~あ、それから メニューも。~メニューは ここに ありますね。すぐ お水を 持って 来ます。~女の人は まず 何を しますか。|水を 持って 来る|メニューを 持って 来る|料理を 持って 来る|お金を はらう
+男の人は どの バスに 乗りますか。~市役所へ 行きたいです。三番の バスですか。~三番は 駅へ 行きます。市役所なら 五番です。八番なら 病院です。~男の人は どの バスに 乗りますか。|五番|三番|八番|一番
+女の人は 何を へやに 持って 行きますか。~タオルと お茶を 部屋に 持って 行きましょうか。~タオルは 部屋に あります。でも お茶は ないですね。あと コップも お願いします。~女の人は 何を へやに 持って 行きますか。|お茶と コップ|タオルと お茶|タオルと コップ|お茶だけ
+男の人は いつ 病院へ 行きますか。~火曜日の 午前は あいて いますか。~午前は いっぱいです。午後 三時なら だいじょうぶです。~では、火曜日の 三時に お願いします。~男の人は いつ 病院へ 行きますか。|火曜日の 午後|火曜日の 午前|水曜日の 午後|水曜日の 午前
+女の人は 次に どうしますか。~この 本を 借りたいです。~カードは ありますか。~ありません。~では、この 紙に 名前を 書いて ください。カードを 作ります。~女の人は 次に どうしますか。|紙に 名前を 書く|本を たなに 戻す|カードに 名前を 書く|本を 買う
+男の人は 何を 着ますか。~外は 寒いから コートを 着たら？~コートは 会社だよ。家には セーターが ある。~じゃ、それを 着て。~男の人は 何を 着ますか。|セーター|コート|シャツだけ|上着を 着ない
+女の人は 先に 何を しますか。~山下さんに この 手紙を わたして ください。~はい。今、行きます。~あ、ちょっと 待って。まず、名前を ここに 書いて ください。~女の人は 先に 何を しますか。|名前を 書く|手紙を わたす|山下さんを 呼ぶ|手紙を 読む
+男の人は 何を なくしましたか。~どう しましたか。~かばんは あるんですが、家の かぎが ありません。財布は ポケットに ありました。~男の人は 何を なくしましたか。|家の かぎ|財布|かばん|店の かぎ
+女の人は どうして バスに 乗りますか。~駅まで 自転車ですか。~いつもは そうです。でも、きょうは 雨です。~じゃ、バスですか。~はい。~女の人は どうして バスに 乗りますか。|雨だから|荷物が 重いから|自転車が ないから|駅が 遠いから
+二人は どこで 食べますか。~いつもの そば屋で 食べましょうか。~その 店は 休みです。駅の 中の カレーの 店は どうですか。~駅の 中ですね。いいですよ。~二人は どこで 食べますか。|駅の 中の カレーの 店|いつもの そば屋|駅の 外の カレーの 店|駅の 中の そば屋
+男の人は 来週 何回 日本語の クラスに 行きますか。~今週は 月曜と 水曜と 金曜に クラスが あります。来週は 月曜が 休みで、水曜と 金曜だけです。~男の人は 来週 何回 日本語の クラスに 行きますか。|二回|一回|三回|四回
+女の人の 犬は 何色ですか。~あの 茶色の 犬は 田中さんのですか。~いいえ、わたしの 犬は 白と 黒です。黒い 犬は となりの 家のです。~女の人の 犬は 何色ですか。|白と 黒|茶色|黒だけ|白だけ
+今日は 店は 何時までですか。~ふだんは 夜 八時まで ですが、今日は 七時に しめます。あしたは いつもどおりです。~今日は 店は 何時までですか。|夜 七時|夜 八時|夜 九時|夜 六時
+女の人は 友だちの 家に 入ります。何と 言いますか。|おじゃまします。|おかえりなさい。|いってらっしゃい。|🙋 ｜ 🚪 🏡
+男の人は 友だちの たんじょうびに プレゼントを わたします。何と 言いますか。|おたんじょうび おめでとう。|気を つけて。|お大事に。|🧑 🎁 ｜ 🎂 🧑
+女の人は 食事が すみました。何と 言いますか。|ごちそうさまでした。|いただきます。|おはようございます。|🧑　🍽️ 🥢
+公園で。男の人は 写真を とって ほしいです。何と 言いますか。|写真を とって くださいませんか。|写真を 見せましょうか。|写真は きれいですね。|🧑 📷 ｜ 👫 🌳
+友だちが 重い 荷物を 持って います。女の人は 手伝います。何と 言いますか。|持ちましょうか。|もう 持ちましたか。|そこに 置かないで ください。|🙋 ｜ 🧑 📦
+あしたも 来ますか。|はい、来ます。|いいえ、きました。|はい、きのうです。
+この 電車は 東京へ 行きますか。|いいえ、となりの 電車です。|いいえ、東京に います。|はい、もう おりました。
+お茶を もう 一ぱい どうですか。|いいえ、もう けっこうです。|いいえ、ひとりです。|はい、飲みません。
+今日は どうして 休みましたか。|かぜを ひいたからです。|土曜日が 好きです。|明日 休みます。
+その 本、もう 読みましたか。|いいえ、まだです。|はい、これです。|ええ、三さつです。
+手伝って くれて ありがとう。|どういたしまして。|いらっしゃいませ。|おやすみなさい。`
+];
+
+const examSections = [
+ {name:"文字・語彙",minutes:20,parts:[["漢字読み",7,"下線のことばは ひらがなで どう 書きますか。"],["表記",5,"下線のことばは どう 書きますか。"],["文脈規定",6,"（　）に 何を 入れますか。"],["言い換え",3,"だいたい 同じ 意味の 文を 選んで ください。"]]},
+ {name:"文法・読解",minutes:40,parts:[["文法形式",9,"（　）に 何を 入れますか。"],["文の組み立て",4,"四つの ことばを 並べて、★に 入る ことばを 選んで ください。"],["文章の文法",4,"文章を 読んで、［1］から［4］に 入る ことばを 選んで ください。"],["短文",2,"文章を 読んで、質問に 答えて ください。"],["中文",2,"文章を 読んで、質問に 答えて ください。"],["情報検索",1,"お知らせを 読んで、質問に 答えて ください。"]]},
+ {name:"聴解",minutes:30,parts:[["課題理解",7,"質問と 会話を 聞いて、次に 何を するか 選んで ください。"],["ポイント理解",6,"質問と 話を 聞いて、答えを 選んで ください。"],["発話表現",5,"絵を 見て、場面に 合う ことばを 選んで ください。選択肢は 音声で 流れます。"],["即時応答",6,"短い 文を 聞いて、いちばん いい 返事を 選んで ください。選択肢は 音声で 流れます。"]]}
+];
+const row = (line) => line.trim().split("|");
+function question(text, choices, seed, extra = {}) {
+ const ordered = choices.map((label,i)=>({label,correct:i===0}));
+ let state = seed;
+ for(let i=ordered.length-1;i>0;i--){
+   state = (Math.imul(1664525,state)+1013904223)>>>0;
+   const j = (state>>>12)%(i+1);
+   [ordered[i],ordered[j]]=[ordered[j],ordered[i]];
+ }
+ return {text,choices:ordered,correct:ordered.findIndex(item=>item.correct),...extra};
+}
+const passageAt = {13:0,17:1,18:2,19:3,21:4};
+const papers = written.map((paper,p)=>{
+ const lines = paper.trim().split("\n").map(row);
+ return [
+   lines.slice(0,21).map(([s,...opts],i)=>question(s,opts,593*(p+1)+i*731)),
+   lines.slice(21).map(([s,...opts],i)=>question(s,opts.slice(0,4),191*(p+1)+i*997,{passage:passages[p][passageAt[i]],order:opts[4]})),
+   listening[p].trim().split("\n").map((line,i)=>{
+     const [script,...opts]=row(line);
+     return question("",i<13?opts:opts.slice(0,3),1013*(p+1)+i*977,{script:script.replaceAll("~","\n"),scene:i>=13&&i<18?opts[3]:"",oral:i>=13});
+   })
+ ];
+});
+if(typeof document!=="undefined"){
+const app=document.getElementById("app");
+const homeButton=document.getElementById("home");
+const synth=window.speechSynthesis;
+const key="jlpt-n5-mocks-v1";
+let saved={};
+try { saved=JSON.parse(localStorage.getItem(key))||{}; } catch {}
+function storeProgress(){try{localStorage.setItem(key,JSON.stringify(saved));}catch{}}
+let paperIndex=0,sectionIndex=0,session,interval,activeAudio=null,currentScreen="home";
+const voice=()=>synth?.getVoices().find(v=>/^ja(?:-|_)/i.test(v.lang)&&/google/i.test(v.name));
+function el(tag,text,className){
+ const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(className)n.className=className;return n;
+}
+function btn(text,action,style=""){const b=el("button",text,style);b.type="button";b.onclick=action;return b;}
+function cancelAudio(){synth?.cancel();activeAudio=null;}
+function updateVoice(){const d=document.getElementById("audio-status");if(d)d.textContent=voice()?"已检测到 "+voice().name+"。":"当前浏览器未提供「Google 日本語」。如需此音色，请用提供该语音的 Chrome 环境打开。";}
+function play(text,onEnd,onError){
+ const available=voice();
+ if(!available){updateVoice();return false;}
+ cancelAudio();const u=new SpeechSynthesisUtterance(text);
+ u.lang="ja-JP";u.voice=available;u.rate=0.94;
+ activeAudio=u;
+ u.onend=()=>{if(activeAudio===u){activeAudio=null;onEnd?.();}};
+ u.onerror=()=>{if(activeAudio===u){activeAudio=null;onError?.();}};
+ synth.speak(u);return true;
+}
+synth?.addEventListener?.("voiceschanged",updateVoice);
+function resetView(screen){clearInterval(interval);cancelAudio();currentScreen=screen;app.replaceChildren();homeButton.hidden=screen==="home";window.scrollTo(0,0);}
+function renderHome(){
+ resetView("home");
+ const hero=el("section",undefined,"hero");
+ hero.append(el("h1","JLPT N5 模拟考场"),el("p","三套全长原创试卷 · 每套 67 题 · 三科合计 90 分钟"));
+ const cards=el("div",undefined,"cards");
+ ["第一套","第二套","第三套"].forEach((title,i)=>{
+   const c=el("section",undefined,"card");const p=saved[i];
+   c.append(el("h2",title),el("p","词汇 21 · 文法与阅读 22 · 听力 24","summary"),
+   btn(p?.finished?"查看成绩":p?"继续考试":"开始考试",()=>openPaper(i)));
+   cards.append(c);
+ });
+ const info=el("section",undefined,"panel voice");
+ const status=el("p");status.id="audio-status";status.setAttribute("aria-live","polite");
+ info.append(el("h2","听力音色"),status,btn("试听 Google 日本語",()=>play("日本語能力試験。音が 聞こえますか。",null,()=>{status.textContent="语音播放失败，请重新试听。";}),"quiet"));
+ app.append(hero,cards,info,el("p","采用近期常见题量和官方分节时限。分数按答对题数计算。","muted"));
+ updateVoice();
+}
+function createSession(){return {section:0,answers:[{},{},{}],played:{},deadline:null,finished:false};}
+function openPaper(i){
+ paperIndex=i;session=saved[i]??(saved[i]=createSession());sectionIndex=session.section;
+ if(session.finished){renderResults();return;}
+ if(session.deadline&&session.deadline>Date.now())renderSection();
+ else if(session.deadline)submitSection(true);
+ else renderIntro();
+}
+function renderIntro(){
+ resetView("intro");const s=examSections[sectionIndex];const p=el("section",undefined,"panel");
+ p.append(el("h1","第"+["一","二","三"][paperIndex]+"套"),el("h2",s.name),
+   el("p",papers[paperIndex][sectionIndex].length+" 题 · "+s.minutes+" 分钟 · 到时交卷"));
+ if(sectionIndex===2){
+   const t=el("p");t.id="audio-status";t.setAttribute("aria-live","polite");
+   p.append(el("p","按题号播放，每题成功播放后不可重播。第 3、4 大题的选项只在音频里出现。"),t,btn("试听",()=>play("日本語能力試験。音が 聞こえますか。",null,()=>{t.textContent="语音播放失败，请重新试听。";}),"quiet"));
+ }
+ p.append(btn("开始本节",()=>{
+   if(sectionIndex===2&&!voice()){updateVoice();document.getElementById("audio-status").focus();return;}
+   session.deadline=Date.now()+s.minutes*60000;storeProgress();renderSection();
+ }));
+ app.append(p);const st=document.getElementById("audio-status");if(st)st.tabIndex=-1;updateVoice();
+}
+function japaneseText(node,text){
+ text.split(/(【[^】]+】)/).forEach(part=>node.append(part.startsWith("【")?el("u",part.slice(1,-1)):document.createTextNode(part)));
+}
+function audioText(q){return q.script+(q.oral?"\n"+q.choices.map((a,i)=>["一番","二番","三番"][i]+"。"+a.label).join("\n"):"");}
+function renderSection(){
+ resetView("exam");
+ const s=examSections[sectionIndex],qs=papers[paperIndex][sectionIndex],answers=session.answers[sectionIndex];
+ const bar=el("div",undefined,"bar"),count=el("strong"),clock=el("span",undefined,"timer");
+ const updateCount=()=>{count.textContent=s.name+" · "+Object.keys(answers).length+"/"+qs.length+" 已答";};
+ bar.append(count,clock,btn("交卷",()=>{
+   const blank=qs.length-Object.keys(answers).length;
+   if(confirm(blank?"还有 "+blank+" 题未答。交卷并结束本节？":"交卷并结束本节？"))submitSection();
+ },"quiet"));
+ app.append(bar);updateCount();
+ if(sectionIndex===2){const t=el("p");t.id="audio-status";t.setAttribute("aria-live","polite");app.append(t);updateVoice();}
+ let index=0;
+ s.parts.forEach(([title,total,instruction],group)=>{
+   const heading=el("h2","問題 "+(group+1)+"　"+title,"part");heading.lang="ja";app.append(heading);
+   const desc=el("p",instruction,"muted");desc.lang="ja";app.append(desc);
+   for(let count=0;count<total;count++,index++){
+     const i=index,q=qs[i],p=el("article",undefined,"panel");
+     if(q.passage){const passage=el("div",q.passage,"passage");passage.lang="ja";p.append(passage);}
+     const field=el("fieldset");
+     const l=el("legend");l.lang="ja";japaneseText(l,(i+1)+"　"+(q.text||"音声を 聞いて ください。"));field.append(l);
+     if(q.scene){const scene=el("p",q.scene,"scene");field.append(scene);}
+     if(q.script){
+       const b=btn(session.played[i]?"已播放":"播放第 "+(i+1)+" 题",()=>{
+          if(activeAudio)return;
+          const ok=play(audioText(q),()=>{
+            session.played[i]=true;storeProgress();b.textContent="已播放";syncAudio();
+          },()=>{
+            b.textContent="重试第 "+(i+1)+" 题";syncAudio();
+            document.getElementById("audio-status").textContent="播放失败，本题可以重试。";
+          });
+          if(ok){b.textContent="播放中…";syncAudio();}
+       },"play");
+       b.dataset.index=i;field.append(b);
+     }
+     q.choices.forEach((opt,j)=>{
+       const label=el("label"),input=el("input");
+       input.type="radio";input.name="q"+i;input.checked=answers[i]===j;
+       input.onchange=()=>{answers[i]=j;storeProgress();updateCount();};
+       const text=el("span",(j+1)+(q.oral?"":"　"+opt.label));text.lang="ja";label.append(input,text);field.append(label);
+     });
+     p.append(field);app.append(p);
+   }
+ });
+ syncAudio();
+ function tick(){
+   const seconds=Math.max(0,Math.ceil((session.deadline-Date.now())/1000));
+   clock.textContent=Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");
+   if(seconds===0)submitSection(true);
+ }
+ interval=setInterval(tick,500);tick();
+}
+function syncAudio(){app.querySelectorAll(".play").forEach(b=>{b.disabled=!!activeAudio||!!session.played[b.dataset.index];});}
+function submitSection(expired=false){
+ session.deadline=null;
+ if(sectionIndex===2)session.finished=true;else session.section=++sectionIndex;
+ storeProgress();
+ if(session.finished)renderResults();else renderIntro();
+ if(expired)app.prepend(el("p","本节时间已到，答案已提交。","panel"));
+}
+function renderResults(){
+ resetView("results");
+ const data=papers[paperIndex];
+ const counts=data.map((section,s)=>section.filter((q,i)=>session.answers[s][i]===q.correct).length);
+ app.append(el("h1","第"+["一","二","三"][paperIndex]+"套成绩"));
+ const summary=el("section",undefined,"panel");
+ summary.append(el("h2",counts.reduce((n,k)=>n+k,0)+" / 67 题正确"));
+ examSections.forEach((s,i)=>summary.append(el("p",s.name+"　"+counts[i]+" / "+data[i].length)));
+ summary.append(el("p","本页显示原始正确题数。正式考试使用量尺分。","muted"));
+ const actions=el("div",undefined,"actions");
+ actions.append(btn("返回试卷列表",renderHome,"quiet"),btn("重做本套",()=>{
+   if(confirm("清除本套成绩并重新开始？")){saved[paperIndex]=createSession();storeProgress();openPaper(paperIndex);}
+ },"quiet"));summary.append(actions);app.append(summary);
+ data.forEach((questions,s)=>{
+   const group=el("details",undefined,"panel");group.append(el("summary","复盘 "+examSections[s].name));app.append(group);
+   questions.forEach((q,i)=>{
+     const d=el("details"),a=session.answers[s][i],ok=a===q.correct;
+     d.append(el("summary",(i+1)+"　"+(ok?"正确":a===undefined?"未答":"答错"),ok?"answer":"incorrect"));
+     if(q.passage)d.append(el("div",q.passage,"passage"));
+     if(q.text){const p=el("p");japaneseText(p,q.text);d.append(p);}
+     if(q.scene)d.append(el("p",q.scene,"scene"));
+     if(q.script){d.append(el("div",audioText(q),"passage"),btn("重听",()=>play(audioText(q),null,()=>alert("语音播放失败。")),"quiet"));}
+     const list=el("ol");q.choices.forEach(choice=>list.append(el("li",choice.label,choice.correct?"answer":"")));list.lang="ja";d.append(list);
+     d.append(el("p","你的答案 "+(a===undefined?"未答":a+1)+" · 正确答案 "+(q.correct+1),"answer"));
+     if(q.order)d.append(el("p","语序　"+q.order));
+     group.append(d);
+   });
+ });
+ const t=el("p");t.id="audio-status";app.append(t);updateVoice();
+}
+homeButton.onclick=()=>{if(currentScreen!=="exam"||confirm("返回后计时仍会继续。现在返回试卷列表？"))renderHome();};
+renderHome();
+}
+
+
+</script></body></html>
