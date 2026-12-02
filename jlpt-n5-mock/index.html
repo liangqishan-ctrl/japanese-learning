@@ -250,18 +250,20 @@ let saved={};
 try { saved=JSON.parse(localStorage.getItem(key))||{}; } catch {}
 function storeProgress(){try{localStorage.setItem(key,JSON.stringify(saved));}catch{}}
 let paperIndex=0,sectionIndex=0,session,interval,activeAudio=null,currentScreen="home";
-const voice=()=>synth?.getVoices().find(v=>/^ja(?:-|_)/i.test(v.lang)&&/google/i.test(v.name));
+const japaneseVoices=()=>synth?.getVoices().filter(v=>/^ja(?:[-_]|$)/i.test(v.lang))??[];
+const googleVoice=()=>japaneseVoices().find(v=>/google/i.test(v.name));
+const voice=()=>googleVoice()??japaneseVoices().find(v=>v.default)??japaneseVoices()[0];
 function el(tag,text,className){
  const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(className)n.className=className;return n;
 }
 function btn(text,action,style=""){const b=el("button",text,style);b.type="button";b.onclick=action;return b;}
 function cancelAudio(){synth?.cancel();activeAudio=null;}
-function updateVoice(){const d=document.getElementById("audio-status");if(d)d.textContent=voice()?"已检测到 "+voice().name+"。":"当前浏览器未提供「Google 日本語」。如需此音色，请用提供该语音的 Chrome 环境打开。";}
+function updateVoice(){const d=document.getElementById("audio-status");if(d)d.textContent=googleVoice()?"当前音色："+googleVoice().name:voice()?"当前音色："+voice().name+"（设备日语）":synth?"将尝试系统日语。若试听无声，请检查媒体音量及系统日语语音设置。":"当前浏览器不支持朗读。";}
 function play(text,onEnd,onError){
  const available=voice();
- if(!available){updateVoice();return false;}
+ if(!synth){updateVoice();return false;}
  cancelAudio();const u=new SpeechSynthesisUtterance(text);
- u.lang="ja-JP";u.voice=available;u.rate=0.94;
+ u.lang="ja-JP";if(available)u.voice=available;u.rate=0.94;
  activeAudio=u;
  u.onend=()=>{if(activeAudio===u){activeAudio=null;onEnd?.();}};
  u.onerror=()=>{if(activeAudio===u){activeAudio=null;onError?.();}};
@@ -282,7 +284,7 @@ function renderHome(){
  });
  const info=el("section",undefined,"panel voice");
  const status=el("p");status.id="audio-status";status.setAttribute("aria-live","polite");
- info.append(el("h2","听力音色"),status,btn("试听 Google 日本語",()=>play("日本語能力試験。音が 聞こえますか。",null,()=>{status.textContent="语音播放失败，请重新试听。";}),"quiet"));
+ info.append(el("h2","听力音色"),status,btn("试听日语",()=>play("日本語能力試験。音が 聞こえますか。",null,()=>{status.textContent="语音播放失败，请重新试听。";}),"quiet"));
  app.append(hero,cards,info,el("p","采用近期常见题量和官方分节时限。分数按答对题数计算。","muted"));
  updateVoice();
 }
@@ -303,7 +305,7 @@ function renderIntro(){
    p.append(el("p","按题号播放，每题成功播放后不可重播。第 3、4 大题的选项只在音频里出现。"),t,btn("试听",()=>play("日本語能力試験。音が 聞こえますか。",null,()=>{t.textContent="语音播放失败，请重新试听。";}),"quiet"));
  }
  p.append(btn("开始本节",()=>{
-   if(sectionIndex===2&&!voice()){updateVoice();document.getElementById("audio-status").focus();return;}
+   if(sectionIndex===2&&!synth){updateVoice();document.getElementById("audio-status").focus();return;}
    session.deadline=Date.now()+s.minutes*60000;storeProgress();renderSection();
  }));
  app.append(p);const st=document.getElementById("audio-status");if(st)st.tabIndex=-1;updateVoice();
