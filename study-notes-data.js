@@ -1789,13 +1789,110 @@ const studyNotes = [
   {
     "id": "media-1",
     "cat": "media",
-    "title": "动漫与中日双语精读",
+    "title": "初级会话 · N5 听力 · 14 条",
     "rows": [
-      "* 动漫听力素材《あたしンチ》（我们这一家）：",
-      "  * [あたしンチ EP1 ユズピのシャーペン](https://youtube.com/watch?v=z6O3dfDSHmA)",
-      "  * [あたしんち EP1 だからそーじゃなくてっ（お弁当）](https://youtube.com/watch?v=O9UbiPRX5vo)",
-      "* 小红书双语精读素材：",
-      "  * [中日双语素材9｜橘子，面包店打工1（含双语字幕与解析）](https://xhslink.com/o/93tpOgIkeTs)"
+      "从兴趣、颜色到日常会话，适合先选一段反复听。",
+      "[喜欢什么、不喜欢什么？【N5 · 37 分钟】](https://youtube.com/watch?v=eMI3n_cqtCg)",
+      "[从零开始：30 分钟常用日语会话](https://youtube.com/watch?v=LgTVT03zrqI)",
+      "[生活中的颜色｜日常生活の色【N5 · 30 分钟】](https://youtube.com/watch?v=KGeaBQJ4P74)",
+      "[「さ」から始まる日本語会話【N5】](https://youtube.com/watch?v=nyBSbOaRjjE)",
+      "[「い」から始まる日本語会話【N5】](https://youtube.com/watch?v=HwOc-FiJpqo)",
+      "[「う」から始まる日本語会話【N5】](https://youtube.com/watch?v=T3_sedXOd-Q)",
+      "[「お」から始まる日本語会話【N5】](https://youtube.com/watch?v=FFxXmCz_b6A)",
+      "[「か」から始まる日本語会話【N5】](https://youtube.com/watch?v=DChOpoUxCb0)",
+      "[「し」から始まる日本語会話【N5】](https://youtube.com/watch?v=393dEEviYF8)",
+      "[从零开始：日常会话【N5】](https://youtube.com/watch?v=JReLENuiDkw)",
+      "[喜欢的东西｜好きなもの【N5】](https://youtube.com/watch?v=KDJMDwSpX2c)",
+      "[日常聊天｜N5 Casual Conversation](https://youtube.com/watch?v=0PZsBSwEh34)",
+      "[一小时初级日语会话【N5】](https://youtube.com/watch?v=q89xqLs-eNY)",
+      "[你住在什么样的城市？｜どんなまちにすんでますか【N5】](https://youtube.com/watch?v=u_JRcanRhmA)"
+    ]
+  },
+  {
+    "id": "media-2",
+    "cat": "media",
+    "title": "情景会话 · 交通、餐馆与打工 · 5 条",
+    "rows": [
+      "包括慢速会话和 N4–N3 交通对话。",
+      "[否定する会話｜沉浸式日语](https://youtube.com/watch?v=eReD_TVw5Bk)",
+      "[在日本打工的实际会话【N5–N3 · 15 分钟】](https://youtube.com/watch?v=1dH3wOToAJo)",
+      "[电车与出租车：10 分钟会话【N4–N3】](https://youtube.com/watch?v=IUO5kT824So)",
+      "[在居酒屋初次见面｜初対面の人との会話](https://youtube.com/watch?v=U58mknAUdF4)",
+      "[老爷爷的餐馆｜慢速日语会话【N5–N4】](https://youtube.com/watch?v=2GU12K_YHnA)"
+    ]
+  },
+  {
+    "id": "media-3",
+    "cat": "media",
+    "title": "系列会话 · A Fateful Homecoming Dialogue · 4 条",
+    "rows": [
+      "按 Part 1–4 的顺序播放。",
+      "[A Fateful Homecoming Dialogue · Part 1【N4–N3】](https://youtube.com/watch?v=zv3Tjaixg3w)",
+      "[A Fateful Homecoming Dialogue · Part 2【N4–N3】](https://youtube.com/watch?v=9wZuSiVTZdo)",
+      "[A Fateful Homecoming Dialogue · Part 3【N4–N3】](https://youtube.com/watch?v=jvxfSNg4KCI)",
+      "[A Fateful Homecoming Dialogue · Part 4【N4–N3】](https://youtube.com/watch?v=tbrxQpysGjU)"
+    ]
+  },
+  {
+    "id": "media-4",
+    "cat": "media",
+    "title": "日语播客与长听力 · ICHIRO · 6 条",
+    "rows": [
+      "日常聊天、长时听力和 ICHIRO 系列。",
+      "[Japanese Podcast #38｜休日何してる？休息日做什么？](https://youtube.com/watch?v=w77cbgatGF4)",
+      "[日语播客 EP.1｜聊聊「我的一天」](https://youtube.com/watch?v=LTtbhMRMgbQ)",
+      "[ICHIRO #148｜从零开始：一小时日语听力](https://youtube.com/watch?v=GaQrsNWxUuQ)",
+      "[ICHIRO #172｜每天必用的日常句子与情景会话](https://youtube.com/watch?v=osUOtL-ICeo)",
+      "[ICHIRO #179｜用日文漫画练听力](https://youtube.com/watch?v=yzH0M_pYFto)",
+      "[ICHIRO #183｜用日文电影练听力](https://youtube.com/watch?v=nxifjaeIFHY)"
+    ]
+  },
+  {
+    "id": "media-5",
+    "cat": "media",
+    "title": "短句跟练 · 应答与连接词 · 4 条",
+    "rows": [
+      "适合先跟读，再试着复述。",
+      "[90 组实用日常短句｜初学者讲法](https://youtube.com/watch?v=whaFq9mwiBc)",
+      "[日语连接词 50 句｜而且、其实、顺便](https://youtube.com/watch?v=BBzDk0lUlVI)",
+      "[零基础开口：简短实用表达【N4 听力】](https://youtube.com/watch?v=4mBxJII8Ua8)",
+      "[80 句超短应答｜家里、吃饭与天气](https://youtube.com/watch?v=go8FOcMDX7M)"
+    ]
+  },
+  {
+    "id": "media-6",
+    "cat": "media",
+    "title": "动漫听力 · あたしンち（我们这一家） · 11 条",
+    "rows": [
+      "先看「あたしンちNEXT」第 1–4 话，后面附生活短片。",
+      "[あたしンちNEXT 第1話｜ユズピのシャーペン](https://youtube.com/watch?v=z6O3dfDSHmA)",
+      "[あたしンちNEXT 第2話｜みかん、手作りハンバーグ](https://youtube.com/watch?v=ZNu2eUaoU2o)",
+      "[あたしンちNEXT 第3話｜母、ジョギング](https://youtube.com/watch?v=1HgdtHkiZwg)",
+      "[あたしンちNEXT 第4話｜父、ねむいドライブ](https://youtube.com/watch?v=zt8wxwozfT4)",
+      "[あたしんち｜だからそーじゃなくてっ（お弁当）](https://youtube.com/watch?v=O9UbiPRX5vo)",
+      "[みかんから母へ手作りおかゆ](https://youtube.com/shorts/YxWUrBUlHe8)",
+      "[きたー！ウホウホおばさんだ！](https://youtube.com/shorts/QRlGFFrr-s4)",
+      "[ミレニアムステーキ](https://youtube.com/shorts/JP8E-3NGXao)",
+      "[学校の給食 きなこうどん](https://youtube.com/shorts/4lA_4JRXEag)",
+      "[給料日前の夜ご飯 白ごはんと・・・](https://youtube.com/shorts/8Kga8nTlvsY)",
+      "[タチバナ家の食卓 エビフライ](https://youtube.com/shorts/GK_cCzgtY1s)"
+    ]
+  },
+  {
+    "id": "media-7",
+    "cat": "media",
+    "title": "小红书 · 短文、听读与双语精读 · 9 条",
+    "rows": [
+      "含 N5 阅读和慢速跟读。部分链接可能需在小红书 App 打开。",
+      "[日语短文｜讨厌的事・嫌なこと](https://xhslink.com/m/8MlBdE7uo7H)",
+      "[日语阅读｜爬山【N5】](https://xhslink.com/m/bMrGRinKc7)",
+      "[每日日语朗读｜カラオケ【N5】](https://xhslink.com/m/mCgPNpDMg9)",
+      "[日语短文｜休息日・休みの日](https://xhslink.com/m/86UA52Bhew9)",
+      "[日语阅读｜在超市购物【N5】](https://xhslink.com/m/97UfTAsHDkJ)",
+      "[慢速跟读 No.48【N5】](https://xhslink.com/m/2FpO80m9Aci)",
+      "[日语会话 Ep.22｜买头痛药](https://xhslink.com/m/842XtCCEOWq)",
+      "[日语听读｜我的周日【N5】](https://xhslink.com/m/2GSY4iU4faQ)",
+      "[中日双语素材 9｜橘子，面包店打工 1](https://xhslink.com/o/93tpOgIkeTs)"
     ]
   }
 ];
