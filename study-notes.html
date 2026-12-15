@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#245d50">
+<title>日语学习资料 · まいにち</title>
+<style>
+:root{--green:#245d50;--ink:#243c36;--muted:#52665b;--line:#cbd9d0;--paper:#f7f7ef;--cream:#fffef9;--pale:#e9f1e9}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:20px 18px 48px}h1{font-size:clamp(29px,6vw,50px);line-height:1.16;margin:15px 0 7px}h2,h3{line-height:1.4;margin:12px 0 7px}p{margin:7px 0}a{color:var(--green)}nav{display:flex;flex-wrap:wrap;gap:8px}nav a,button,select,input{font:inherit;border:1px solid var(--line);min-height:44px;border-radius:8px;background:var(--cream);color:var(--ink);padding:7px 11px}nav a{text-decoration:none}button,summary{cursor:pointer}input,select{min-width:0;width:100%}:focus-visible{outline:3px solid #2d7561;outline-offset:2px}
+[hidden]{display:none!important}.intro,.meta{color:var(--muted)}.meta{font-size:14px}.tabs .selected{background:var(--green);border-color:var(--green);color:white}.tabs{display:flex;flex-wrap:wrap;gap:7px}
+.filterbar,.card{padding:14px;background:var(--cream);border:1px solid var(--line);border-radius:12px;margin:12px 0}.filterbar{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}.filterbar label{display:grid;gap:4px;min-width:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid .card{margin:0;overflow-wrap:anywhere}.card{min-width:0}.card summary{padding:3px 0;min-height:44px}.card summary h2{display:inline;font-size:18px}.card .badge{white-space:normal;display:block;margin-left:18px;color:var(--muted);font-size:13px}.row,.answer{padding:8px 0;border-top:1px solid var(--line)}.pattern{background:var(--pale);padding:6px 8px;border-radius:6px}.speak{margin:4px 0;background:var(--pale);font-size:14px}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:9px 0}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:7px;text-align:left;vertical-align:top;min-width:106px}th{background:var(--pale)}.pagination{margin:16px 0;display:flex;justify-content:center;align-items:center;gap:12px}.pagination button:disabled{opacity:.45}.note{font-size:14px;color:var(--muted)}
+@media(max-width:640px){main{padding:14px 12px 34px}.grid{grid-template-columns:1fr}.filterbar{grid-template-columns:1fr}}
+</style>
+<script src="study-notes-data.js?v=1" defer></script>
+<script src="study-notes.js?v=1" defer></script>
+</head>
+<body><main>
+<nav aria-label="原站"><a href="./">← 四季日语听力</a><a href="./jlpt-n5-mock/">N5 模拟题</a></nav>
+<h1>日语学习资料</h1>
+<p class="intro">查 N4 词汇、辨析和口语句型。可搜汉字、假名或中文；题目点开后再看答案。</p>
+<div class="tabs" id="tabs" aria-label="资料分类"></div>
+<form class="filterbar" id="filters">
+<label for="q">关键词<input id="q" type="search" autocomplete="off" placeholder="例如：なおる、借伞、理发、チェックイン"></label>
+<label for="pos" id="pos-label" hidden>词类<select id="pos"><option value="">全部词类</option><option value="自">自动词</option><option value="他">他动词</option><option value="形">形容词</option><option value="副">副词</option><option value="名">名词</option></select></label>
+</form>
+<p id="description" class="note" hidden></p>
+<p id="message" class="note" role="status"></p>
+<p id="number" role="status"></p>
+<div class="grid" id="entries"></div>
+<div class="pagination" id="pagination" hidden><button type="button" id="prev">上一页</button><span id="page"></span><button type="button" id="next">下一页</button></div>
+<noscript>请启用 JavaScript 使用分类搜索与朗读。</noscript>
+</main></body></html>
